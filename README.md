@@ -1,30 +1,29 @@
 # MOBLIVE+
 
-Android-only live translation project.
+Android live speech translation prototype for Android 8+.
 
-## Current prototype
-- Kotlin + Jetpack Compose
-- Dark UI shell
-- Runtime microphone permission
-- Basic Android speech-recognition test
-- GitHub Actions debug APK workflow
+## Included in this build
+- Foreground microphone service
+- Continuous speech recognition using the Android speech recognition service
+- Online translation to Uzbek through MyMemory's public translation endpoint
+- Floating subtitle overlay (requires Android "Display over other apps" permission)
+- Uzbek text-to-speech (requires an Uzbek TTS voice installed on the device)
+- Source language selection: English, Russian, Turkish, Chinese, Japanese, Korean
+- GitHub Actions debug APK build
 
 ## Build
-Requires JDK 17 and Gradle 8.9:
+JDK 17 + Gradle 8.9:
 ```bash
-gradle assembleDebug
+gradle assembleDebug --no-daemon
 ```
 
-## Important
-This is an early development scaffold, not a complete MobLive replacement.
-The current speech-recognition test may use the device's configured speech service
-and internet connection. Translation, continuous capture, overlay subtitles,
-MediaProjection/audio playback capture, TTS, and offline models are not implemented yet.
+## Android limitations and caveats
+- Speech recognition availability, language coverage, and network behavior depend on the device's installed recognition provider.
+- MyMemory is a public third-party endpoint with usage limits and no uptime guarantee. Do not send confidential speech.
+- Uzbek TTS depends on an installed Android TTS voice; if unavailable, speech output may be silent.
+- This version listens through the microphone. It does NOT capture arbitrary internal audio from YouTube, games, or other apps.
+- Android AudioPlaybackCapture requires MediaProjection consent and the source app must allow playback capture. DRM-protected and restricted audio cannot be captured.
+- Full offline speech recognition/translation is not implemented in this version.
 
-## Roadmap
-1. Continuous speech recognition engine
-2. Translation engine and language selection
-3. Floating subtitle overlay
-4. MediaProjection and supported playback audio capture
-5. Text-to-speech
-6. Offline model downloads and device optimization
+## Privacy
+Audio is processed by the device's configured speech recognition provider. Recognized text is sent to MyMemory for translation. Use only where you have permission to record and translate speech.
